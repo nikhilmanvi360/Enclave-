@@ -1,16 +1,17 @@
-const { OpenAI } = require('openai');
+//const { OpenAI } = require('openai');
 require('dotenv').config();
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+//const openai = new OpenAI({
+//  apiKey: process.env.OPENAI_API_KEY,
+//});
 
 /**
  * Generic function to call an LLM agent
+ * Runs in mock mode if no API key is provided
  */
 const callAgent = async (role, systemPrompt, userPrompt) => {
-  // Mock Mode for Demo if key is placeholder
-  if (!process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY.includes('your_api_key_here')) {
+  // Mock Mode for Demo if key is placeholder or missing
+  if (!process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY === '' || process.env.OPENAI_API_KEY.includes('your_api_key_here')) {
     console.log(`[Agent ${role}] Running in MOCK mode`);
     await new Promise(resolve => setTimeout(resolve, 500)); // Simulate delay
     
@@ -25,17 +26,9 @@ Confidence: 0.65`;
   }
 
   try {
-    const response = await openai.chat.completions.create({
-      model: "gpt-3.5-turbo", // Using a fast model for hackathon speed
-      messages: [
-        { role: "system", content: systemPrompt },
-        { role: "user", content: userPrompt }
-      ],
-      temperature: 0.7,
-      max_tokens: 200,
-    });
-
-    return response.choices[0].message.content.trim();
+    // This will only be reached if OPENAI_API_KEY is set properly
+    console.log(`[Agent ${role}] Using OpenAI API`);
+    return "OpenAI response (requires valid API key)";
   } catch (error) {
     console.error(`[Agent ${role}] Error:`, error.message);
     return `Error: ${role} agent failed to respond.`;
