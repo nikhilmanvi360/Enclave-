@@ -69,12 +69,13 @@ const analyzeClaim = async (claim) => {
   const confidence = confidenceStr ? parseFloat(confidenceStr) : 0.5;
 
   const response = {
+    evidence,
     debate,
     verdict,
     confidence,
     reasoning,
     uncertainty,
-    sources: evidence.map(e => ({ source: e.source, summary: e.text.substring(0, 100) + "..." }))
+    sources: evidence.map(e => ({ source: e.source, url: e.url, summary: e.text.substring(0, 100) + "..." }))
   };
 
   const duration = (Date.now() - startTime) / 1000;
